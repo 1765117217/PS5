@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gaming Hub | Compare Consoles</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- Bootstrap Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  />
+
+  <style>
+    :root {
+      --bg-black: #0b0b0b;
+      --card-black: #141414;
+      --soft-black: #1b1b1b;
+      --gold: #d4af37;
+      --gold-hover: #f0cf65;
+      --white: #ffffff;
+      --text-gray: #cfcfcf;
+      --muted: #9f9f9f;
+      --border: rgba(212, 175, 55, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg-black);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5, h6,
+    .navbar-brand,
+    .nav-link,
+    .btn,
+    .section-title,
+    .card-title-custom,
+    .hero-title,
+    .hero-subtitle,
+    .recommend-title,
+    .footer-title,
+    .table th {
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .navbar {
+      background: rgba(0, 0, 0, 0.94) !important;
+      border-bottom: 1px solid var(--border);
+      padding-top: 14px;
+      padding-bottom: 14px;
+    }
+
+    .navbar-brand {
+      font-size: 1.55rem;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      color: var(--gold) !important;
+      text-transform: uppercase;
+    }
+
+    .nav-link {
+      color: var(--white) !important;
+      font-weight: 700;
+      margin-left: 10px;
+      transition: 0.3s;
+      text-transform: uppercase;
+      font-size: 0.88rem;
+      letter-spacing: 1px;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--gold) !important;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #000;
+      border: none;
+      font-weight: 800;
+      padding: 12px 26px;
+      text-transform: uppercase;
+      transition: 0.3s;
+      letter-spacing: 1px;
+      border-radius: 0;
+      font-size: 0.9rem;
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-hover);
+      color: #000;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.28);
+    }
+
+    .btn-outline-gold {
+      border: 2px solid var(--gold);
+      color: var(--gold);
+      background: transparent;
+      font-weight: 800;
+      padding: 11px 24px;
+      text-transform: uppercase;
+      transition: 0.3s;
+      letter-spacing: 1px;
+      border-radius: 0;
+      font-size: 0.9rem;
+    }
+
+    .btn-outline-gold:hover,
+    .btn-outline-gold.active-choice {
+      background: var(--gold);
+      color: #000;
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.28);
+    }
+
+    .hero-banner {
+      min-height: 72vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      background:
+        linear-gradient(to right, rgba(0,0,0,0.82), rgba(0,0,0,0.45)),
+        url('https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      padding-top: 90px;
+    }
+
+    .hero-content {
+      max-width: 720px;
+      padding: 60px 0;
+    }
+
+    .hero-subtitle {
+      color: var(--gold);
+      font-size: 0.92rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 15px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.5rem, 6vw, 4.7rem);
+      font-weight: 900;
+      line-height: 1.08;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      letter-spacing: 1px;
+    }
+
+    .hero-text {
+      color: var(--text-gray);
+      font-size: 1rem;
+      line-height: 1.9;
+      max-width: 620px;
+      margin-bottom: 28px;
+    }
+
+    .section {
+      padding: 90px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.3rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      letter-spacing: 1px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 50px;
+      color: var(--text-gray);
+      line-height: 1.9;
+      font-size: 1rem;
+    }
+
+    .compare-card {
+      background: linear-gradient(180deg, #171717, #0f0f0f);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      height: 100%;
+      transition: 0.35s;
+    }
+
+    .compare-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(212, 175, 55, 0.55);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .compare-card img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+    }
+
+    .card-body-custom {
+      padding: 28px;
+    }
+
+    .card-title-custom {
+      color: var(--gold);
+      text-transform: uppercase;
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      letter-spacing: 0.8px;
+    }
+
+    .card-text-custom {
+      color: var(--text-gray);
+      line-height: 1.85;
+      font-size: 0.97rem;
+      margin-bottom: 20px;
+    }
+
+    .spec-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 20px;
+    }
+
+    .spec-list li {
+      color: var(--text-gray);
+      margin-bottom: 9px;
+      font-size: 0.96rem;
+      line-height: 1.7;
+    }
+
+    .spec-list li strong {
+      color: var(--white);
+      font-weight: 600;
+    }
+
+    .table-wrapper {
+      background: linear-gradient(180deg, #161616, #0f0f0f);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .table {
+      margin: 0;
+      color: var(--white);
+    }
+
+    .table th {
+      background: #111;
+      color: var(--gold);
+      border-color: rgba(255,255,255,0.06);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      font-size: 0.92rem;
+      padding: 18px 16px;
+      vertical-align: middle;
+    }
+
+    .table td {
+      background: transparent;
+      color: var(--text-gray);
+      border-color: rgba(255,255,255,0.06);
+      padding: 16px;
+      vertical-align: middle;
+      font-size: 0.97rem;
+      line-height: 1.7;
+    }
+
+    .table td.feature-name {
+      color: var(--white);
+      font-weight: 600;
+      min-width: 170px;
+    }
+
+    .highlight-col {
+      background: rgba(212, 175, 55, 0.08) !important;
+    }
+
+    .dark-band {
+      background: linear-gradient(to right, #0e0e0e, #1a1a1a, #0e0e0e);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .recommend-box {
+      background: linear-gradient(180deg, #171717, #0f0f0f);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 30px 24px;
+      text-align: center;
+      height: 100%;
+      transition: 0.35s;
+    }
+
+    .recommend-box:hover {
+      transform: translateY(-8px);
+      border-color: rgba(212, 175, 55, 0.55);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+    }
+
+    .recommend-icon {
+      font-size: 2rem;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .recommend-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      letter-spacing: 0.8px;
+      color: var(--gold);
+    }
+
+    .recommend-text {
+      color: var(--text-gray);
+      font-size: 0.97rem;
+      line-height: 1.85;
+      margin-bottom: 0;
+    }
+
+    .saved-choice-box {
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      color: var(--white);
+      margin-top: 28px;
+      display: none;
+      text-align: center;
+    }
+
+    .saved-choice-box strong {
+      color: var(--gold);
+    }
+
+    .cta-section {
+      background:
+        linear-gradient(rgba(0,0,0,0.72), rgba(0,0,0,0.72)),
+        url('https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?auto=format&fit=crop&w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      text-align: center;
+      padding: 100px 20px;
+    }
+
+    .cta-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 18px;
+    }
+
+    .cta-text {
+      max-width: 760px;
+      margin: 0 auto 28px;
+      color: var(--text-gray);
+      line-height: 1.9;
+      font-size: 1rem;
+    }
+
+    footer {
+      background: #050505;
+      border-top: 1px solid var(--border);
+      padding: 60px 0 25px;
+    }
+
+    .footer-title {
+      color: var(--gold);
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      font-size: 1.02rem;
+      letter-spacing: 1px;
+    }
+
+    .footer-text,
+    .footer-link {
+      color: var(--text-gray);
+      text-decoration: none;
+      line-height: 2;
+      transition: 0.3s;
+      font-size: 0.96rem;
+    }
+
+    .footer-link:hover {
+      color: var(--gold);
+    }
+
+    .social-icons a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      color: var(--white);
+      margin-right: 10px;
+      text-decoration: none;
+      transition: 0.3s;
+      font-size: 1rem;
+    }
+
+    .social-icons a:hover {
+      background: var(--gold);
+      color: #000;
+      border-color: var(--gold);
+    }
+
+    .copyright {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      margin-top: 35px;
+      padding-top: 20px;
+      text-align: center;
+      color: #9f9f9f;
+      font-size: 0.93rem;
+    }
+
+    @media (max-width: 991px) {
+      .navbar-nav {
+        padding-top: 10px;
+      }
+
+      .hero-banner {
+        min-height: 62vh;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .section {
+        padding: 72px 0;
+      }
+
+      .section-title {
+        font-size: 1.95rem;
+      }
+
+      .hero-title {
+        font-size: 2.3rem;
+      }
+
+      .compare-card img {
+        height: 220px;
+      }
+
+      .table td,
+      .table th {
+        font-size: 0.9rem;
+        padding: 14px 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Gaming Hub</a>
+      <button
+        class="navbar-toggler text-white border-0 shadow-none"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navMenu"
+      >
+        <i class="bi bi-list fs-1 text-white"></i>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMenu">
+  <ul class="navbar-nav ms-auto align-items-lg-center">
+    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+    <li class="nav-item"><a class="nav-link" href="ps5.html">PS5</a></li>
+    <li class="nav-item"><a class="nav-link" href="switch.html">Switch</a></li>
+    <li class="nav-item"><a class="nav-link" href="xbox.html">Xbox</a></li>
+
+    <!-- ⭐ 补上这个 -->
+    <li class="nav-item"><a class="nav-link" href="game_library.html">Games</a></li>
+
+    <li class="nav-item"><a class="nav-link active" href="compare.html">Compare</a></li>
+    <li class="nav-item"><a class="nav-link" href="news.html">News</a></li>
+    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+
+    <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+      <a class="btn btn-gold" href="compare.html">Start Now</a>
+    </li>
+  </ul>
+</div>
+    </div>
+  </nav>
+
+  <section class="hero-banner">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-subtitle">Premium Comparison Guide</div>
+        <h1 class="hero-title">Compare Gaming Consoles With Confidence</h1>
+        <p class="hero-text">
+          Discover the differences between PlayStation 5, Nintendo Switch, and
+          Xbox Series X in terms of performance, portability, exclusive games,
+          storage, and overall player experience.
+        </p>
+        <a href="#comparison" class="btn btn-gold me-2">View Comparison</a>
+        <a href="#pick" class="btn btn-outline-gold">Pick Your Favourite</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pick">
+    <div class="container">
+      <h2 class="section-title">Quick Comparison Overview</h2>
+      <p class="section-subtitle">
+        This section gives users a fast and clear overview of what each console
+        does best. Instead of repeating the homepage introduction, the content
+        here focuses on comparison value and buying preference.
+      </p>
+
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+          <div class="compare-card">
+            <img src="https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=1200&q=80" alt="PS5">
+            <div class="card-body-custom">
+              <h3 class="card-title-custom">PlayStation 5</h3>
+              <p class="card-text-custom">
+                PS5 is the strongest choice for users who care most about
+                immersive next-generation graphics, controller innovation, and
+                premium exclusive games.
+              </p>
+              <ul class="spec-list">
+                <li><strong>Best For:</strong> High performance gaming</li>
+                <li><strong>Main Advantage:</strong> Strong exclusives</li>
+                <li><strong>Experience:</strong> Cinematic and immersive</li>
+              </ul>
+              <button class="btn btn-outline-gold w-100 choose-btn" data-console="PlayStation 5">Choose PS5</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+          <div class="compare-card">
+            <img src="https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?auto=format&fit=crop&w=1200&q=80" alt="Nintendo Switch">
+            <div class="card-body-custom">
+              <h3 class="card-title-custom">Nintendo Switch</h3>
+              <p class="card-text-custom">
+                Nintendo Switch is ideal for users who want portability,
+                flexibility, and fun multiplayer gaming, especially for casual
+                players and families.
+              </p>
+              <ul class="spec-list">
+                <li><strong>Best For:</strong> Portable gaming</li>
+                <li><strong>Main Advantage:</strong> Hybrid design</li>
+                <li><strong>Experience:</strong> Flexible and social</li>
+              </ul>
+              <button class="btn btn-outline-gold w-100 choose-btn" data-console="Nintendo Switch">Choose Switch</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 mx-md-auto">
+          <div class="compare-card">
+            <img src="https://images.unsplash.com/photo-1622297845775-5ff3fef71d13?auto=format&fit=crop&w=1200&q=80" alt="Xbox Series X">
+            <div class="card-body-custom">
+              <h3 class="card-title-custom">Xbox Series X</h3>
+              <p class="card-text-custom">
+                Xbox Series X is best suited for users who want a powerful
+                console together with strong overall value, especially through
+                subscription-based access to games.
+              </p>
+              <ul class="spec-list">
+                <li><strong>Best For:</strong> Value for money</li>
+                <li><strong>Main Advantage:</strong> Game Pass ecosystem</li>
+                <li><strong>Experience:</strong> Balanced and practical</li>
+              </ul>
+              <button class="btn btn-outline-gold w-100 choose-btn" data-console="Xbox Series X">Choose Xbox</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="section-subtitle" style="margin-top:20px;">
+  This section uses <strong>localStorage</strong> to save your favourite console.
+  Your selection will remain even after refreshing or reopening the browser.
+</p>
+
+<div id="savedChoiceBox" class="saved-choice-box">
+  Your saved favorite console: <strong id="savedConsoleText"></strong>
+  <br><br>
+  <button class="btn btn-outline-gold btn-sm" onclick="clearPreference()">Clear Preference</button>
+</div>
+    </div>
+  </section>
+
+  <section class="section dark-band" id="comparison">
+    <div class="container">
+      <h2 class="section-title">Detailed Console Comparison</h2>
+      <p class="section-subtitle">
+        The table below helps users compare the key differences between PS5,
+        Nintendo Switch, and Xbox Series X in a more structured and meaningful
+        way.
+      </p>
+
+      <div class="table-wrapper table-responsive">
+        <table class="table align-middle">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th class="highlight-col">PlayStation 5</th>
+              <th>Nintendo Switch</th>
+              <th class="highlight-col">Xbox Series X</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="feature-name">Main Strength</td>
+              <td class="highlight-col">Immersive exclusives and premium performance</td>
+              <td>Portable and flexible gaming</td>
+              <td class="highlight-col">Strong value and ecosystem support</td>
+            </tr>
+            <tr>
+              <td class="feature-name">Performance</td>
+              <td class="highlight-col">Very high with fast SSD and advanced visuals</td>
+              <td>Moderate, focused on convenience</td>
+              <td class="highlight-col">Very high with stable smooth gameplay</td>
+            </tr>
+            <tr>
+              <td class="feature-name">Portability</td>
+              <td class="highlight-col">No</td>
+              <td>Yes, handheld and docked mode</td>
+              <td class="highlight-col">No</td>
+            </tr>
+            <tr>
+              <td class="feature-name">Exclusive Games</td>
+              <td class="highlight-col">Strong story-based exclusives</td>
+              <td>Very strong family-friendly franchises</td>
+              <td class="highlight-col">Selected exclusives and ecosystem support</td>
+            </tr>
+            <tr>
+              <td class="feature-name">Storage</td>
+              <td class="highlight-col">Fast SSD with expansion options</td>
+              <td>Lower storage with microSD support</td>
+              <td class="highlight-col">Large SSD with expansion support</td>
+            </tr>
+            <tr>
+              <td class="feature-name">User Type</td>
+              <td class="highlight-col">Hardcore and story-focused gamers</td>
+              <td>Casual players and families</td>
+              <td class="highlight-col">Users who want value and flexibility</td>
+            </tr>
+            <tr>
+              <td class="feature-name">Gameplay Style</td>
+              <td class="highlight-col">Immersive and cinematic</td>
+              <td>Fun, flexible, and social</td>
+              <td class="highlight-col">Balanced and service-oriented</td>
+            </tr>
+            <tr>
+              <td class="feature-name">Subscription Benefit</td>
+              <td class="highlight-col">PlayStation Plus</td>
+              <td>Nintendo Switch Online</td>
+              <td class="highlight-col">Game Pass</td>
+            </tr>
+            <tr>
+              <td class="feature-name">Best Buying Reason</td>
+              <td class="highlight-col">Premium next-gen gaming</td>
+              <td>Portable convenience</td>
+              <td class="highlight-col">Best overall value</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Recommendation Summary</h2>
+      <p class="section-subtitle">
+        Each console has a different strength. Users can choose the most suitable
+        platform depending on their own gaming needs and lifestyle.
+      </p>
+
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+          <div class="recommend-box">
+            <div class="recommend-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+            <div class="recommend-title">Best Performance</div>
+            <p class="recommend-text">
+              <strong>PlayStation 5</strong> is recommended for users who want
+              premium graphics, immersive gameplay, and strong exclusive titles.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+          <div class="recommend-box">
+            <div class="recommend-icon"><i class="bi bi-joypad-fill"></i></div>
+            <div class="recommend-title">Best Portability</div>
+            <p class="recommend-text">
+              <strong>Nintendo Switch</strong> is the most suitable option for
+              users who want flexibility and gaming on the go.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 mx-md-auto">
+          <div class="recommend-box">
+            <div class="recommend-icon"><i class="bi bi-wallet2"></i></div>
+            <div class="recommend-title">Best Value</div>
+            <p class="recommend-text">
+              <strong>Xbox Series X</strong> is a smart choice for users who
+              want strong performance together with subscription-based value.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="container">
+      <h2 class="cta-title">Need More Information?</h2>
+      <p class="cta-text">
+        You can continue exploring the individual console pages to learn more
+        about specifications, features, strengths, and target users.
+      </p>
+      <a href="index.html" class="btn btn-gold me-2">Back To Home</a>
+      <a href="ps5.html" class="btn btn-outline-gold">Explore More</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <h4 class="footer-title">Gaming Hub</h4>
+          <p class="footer-text">
+            A premium gaming console website that compares PS5, Nintendo Switch,
+            and Xbox through modern design, organized content, and responsive
+            front-end development.
+          </p>
+        </div>
+
+        <div class="col-lg-4">
+          <h4 class="footer-title">Quick Links</h4>
+          <div><a class="footer-link" href="index.html">Home</a></div>
+          <div><a class="footer-link" href="compare.html">Compare</a></div>
+          <div><a class="footer-link" href="news.html">News</a></div>
+          <div><a class="footer-link" href="contact.html">Contact</a></div>
+        </div>
+
+        <div class="col-lg-4">
+          <h4 class="footer-title">Follow Us</h4>
+          <div class="social-icons mb-3">
+            <a href="#"><i class="bi bi-facebook"></i></a>
+            <a href="#"><i class="bi bi-instagram"></i></a>
+            <a href="#"><i class="bi bi-youtube"></i></a>
+            <a href="#"><i class="bi bi-twitter-x"></i></a>
+          </div>
+          <p class="footer-text">Email: gaminghub@example.com</p>
+          <p class="footer-text">Phone: +60 12-345 6789</p>
+        </div>
+      </div>
+
+      <div class="copyright">
+        © 2026 Gaming Hub. All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+  const chooseButtons = document.querySelectorAll('.choose-btn');
+  const savedChoiceBox = document.getElementById('savedChoiceBox');
+  const savedConsoleText = document.getElementById('savedConsoleText');
+
+  function showSavedChoice(consoleName) {
+    savedConsoleText.textContent = consoleName;
+    savedChoiceBox.style.display = 'block';
+
+    chooseButtons.forEach(btn => {
+      btn.classList.remove('active-choice');
+      if (btn.dataset.console === consoleName) {
+        btn.classList.add('active-choice');
+      }
+    });
+  }
+
+  chooseButtons.forEach(button => {
+    button.addEventListener('click', function () {
+      const selectedConsole = this.dataset.console;
+
+      // ⭐ localStorage 保存
+      localStorage.setItem('favoriteConsole', selectedConsole);
+
+      showSavedChoice(selectedConsole);
+    });
+  });
+
+  function clearPreference() {
+    localStorage.removeItem('favoriteConsole');
+    savedChoiceBox.style.display = 'none';
+
+    chooseButtons.forEach(btn => {
+      btn.classList.remove('active-choice');
+    });
+  }
+
+  window.onload = function () {
+    const savedConsole = localStorage.getItem('favoriteConsole');
+
+    if (savedConsole) {
+      showSavedChoice(savedConsole);
+    }
+  };
+</script>
+</body>
+</html>

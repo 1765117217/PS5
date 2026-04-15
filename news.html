@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gaming Hub | News</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+  <style>
+    :root {
+      --bg-black: #0b0b0b;
+      --card-black: #141414;
+      --soft-black: #1b1b1b;
+      --gold: #d4af37;
+      --gold-hover: #f0cf65;
+      --white: #ffffff;
+      --text-gray: #cfcfcf;
+      --border: rgba(212, 175, 55, 0.25);
+      --danger-soft: rgba(220, 53, 69, 0.14);
+      --danger-border: rgba(220, 53, 69, 0.35);
+      --success-soft: rgba(25, 135, 84, 0.12);
+      --success-border: rgba(25, 135, 84, 0.3);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg-black);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5, h6,
+    .navbar-brand,
+    .nav-link,
+    .btn,
+    .section-title,
+    .news-title,
+    .hero-title,
+    .hero-subtitle,
+    .footer-title,
+    .panel-title,
+    .meta-label {
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .navbar {
+      background: rgba(0, 0, 0, 0.94) !important;
+      border-bottom: 1px solid var(--border);
+      padding-top: 14px;
+      padding-bottom: 14px;
+    }
+
+    .navbar-brand {
+      font-size: 1.55rem;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      color: var(--gold) !important;
+      text-transform: uppercase;
+    }
+
+    .nav-link {
+      color: var(--white) !important;
+      font-weight: 700;
+      margin-left: 10px;
+      transition: 0.3s;
+      text-transform: uppercase;
+      font-size: 0.88rem;
+      letter-spacing: 1px;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--gold) !important;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #000;
+      border: none;
+      font-weight: 800;
+      padding: 12px 26px;
+      text-transform: uppercase;
+      transition: 0.3s;
+      letter-spacing: 1px;
+      border-radius: 0;
+      font-size: 0.9rem;
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-hover);
+      color: #000;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.28);
+    }
+
+    .btn-outline-gold {
+      border: 2px solid var(--gold);
+      color: var(--gold);
+      background: transparent;
+      font-weight: 800;
+      padding: 11px 24px;
+      text-transform: uppercase;
+      transition: 0.3s;
+      letter-spacing: 1px;
+      border-radius: 0;
+      font-size: 0.9rem;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-outline-gold:hover {
+      background: var(--gold);
+      color: #000;
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.28);
+    }
+
+    .btn-refresh {
+      border: 1px solid var(--border);
+      color: var(--white);
+      background: linear-gradient(180deg, #171717, #0f0f0f);
+      font-weight: 700;
+      padding: 10px 18px;
+      letter-spacing: 0.6px;
+      border-radius: 10px;
+      transition: 0.3s;
+      width: 100%;
+    }
+
+    .btn-refresh:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .hero-banner {
+      min-height: 58vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      background:
+        linear-gradient(to right, rgba(0,0,0,0.82), rgba(0,0,0,0.45)),
+        url('https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      padding-top: 90px;
+    }
+
+    .hero-content {
+      max-width: 760px;
+      padding: 60px 0;
+    }
+
+    .hero-subtitle {
+      color: var(--gold);
+      font-size: 0.92rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 15px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.4rem, 6vw, 4.4rem);
+      font-weight: 900;
+      line-height: 1.08;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      letter-spacing: 1px;
+    }
+
+    .hero-text {
+      color: var(--text-gray);
+      font-size: 1rem;
+      line-height: 1.9;
+      max-width: 680px;
+      margin-bottom: 28px;
+    }
+
+    .section {
+      padding: 88px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.25rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      letter-spacing: 1px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto 48px;
+      color: var(--text-gray);
+      line-height: 1.9;
+      font-size: 1rem;
+    }
+
+    .news-panel {
+      background: linear-gradient(180deg, #171717, #101010);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 34px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    }
+
+    .panel-title {
+      color: var(--gold);
+      font-size: 1.1rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 0;
+    }
+
+    .news-toolbar {
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .news-meta-box {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(180px, 1fr));
+      gap: 14px;
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .meta-item {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 14px;
+      padding: 14px 16px;
+      min-width: 0;
+    }
+
+    .meta-label {
+      color: var(--muted, #9a9a9a);
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .meta-value {
+      color: var(--white);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      word-break: break-word;
+    }
+
+    .news-action-box {
+      width: 220px;
+      max-width: 100%;
+      display: flex;
+      align-items: center;
+    }
+
+    .status-box {
+      margin-top: 18px;
+      border-radius: 14px;
+      padding: 14px 16px;
+      line-height: 1.7;
+      font-size: 0.95rem;
+      display: none;
+    }
+
+    .status-box.show {
+      display: block;
+    }
+
+    .status-loading {
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      color: var(--text-gray);
+    }
+
+    .status-success {
+      background: var(--success-soft);
+      border: 1px solid var(--success-border);
+      color: #d7f7e6;
+    }
+
+    .status-error {
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      color: #ffd9de;
+    }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .news-card {
+      background: linear-gradient(180deg, #171717, #0f0f0f);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: 0.35s;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.18);
+    }
+
+    .news-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(212, 175, 55, 0.55);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+    }
+
+    .news-image {
+      width: 100%;
+      height: 220px;
+      background-size: cover;
+      background-position: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .news-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .news-tag {
+      display: inline-block;
+      background: rgba(212, 175, 55, 0.12);
+      color: var(--gold);
+      border: 1px solid var(--border);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 12px;
+      align-self: flex-start;
+    }
+
+    .news-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      line-height: 1.5;
+      color: var(--white);
+      word-break: break-word;
+    }
+
+    .news-text {
+      color: var(--text-gray);
+      font-size: 0.96rem;
+      line-height: 1.8;
+      margin-bottom: 18px;
+      flex: 1;
+    }
+
+    .news-card .btn {
+      margin-top: auto;
+      align-self: flex-start;
+    }
+
+    footer {
+      background: #050505;
+      border-top: 1px solid var(--border);
+      padding: 60px 0 25px;
+      margin-top: 80px;
+    }
+
+    .footer-title {
+      color: var(--gold);
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      font-size: 1.02rem;
+      letter-spacing: 1px;
+    }
+
+    .footer-text,
+    .footer-link {
+      color: var(--text-gray);
+      text-decoration: none;
+      line-height: 2;
+      transition: 0.3s;
+      font-size: 0.96rem;
+    }
+
+    .footer-link:hover {
+      color: var(--gold);
+    }
+
+    .social-icons a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      color: var(--white);
+      margin-right: 10px;
+      text-decoration: none;
+      transition: 0.3s;
+      font-size: 1rem;
+    }
+
+    .social-icons a:hover {
+      background: var(--gold);
+      color: #000;
+      border-color: var(--gold);
+    }
+
+    .copyright {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      margin-top: 35px;
+      padding-top: 20px;
+      text-align: center;
+      color: #9f9f9f;
+      font-size: 0.93rem;
+    }
+
+    @media (max-width: 1199px) {
+      .news-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 991px) {
+      .navbar-nav {
+        padding-top: 10px;
+      }
+
+      .news-toolbar {
+        flex-direction: column;
+      }
+
+      .news-action-box {
+        width: 100%;
+      }
+
+      .news-meta-box {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .section {
+        padding: 72px 0;
+      }
+
+      .section-title {
+        font-size: 1.95rem;
+      }
+
+      .hero-title {
+        font-size: 2.2rem;
+      }
+
+      .news-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .news-image {
+        height: 200px;
+      }
+
+      .news-panel {
+        padding: 18px;
+      }
+
+      .btn-gold,
+      .btn-outline-gold,
+      .btn-refresh {
+        width: 100%;
+        text-align: center;
+      }
+
+      .hero-content .btn-outline-gold,
+      .hero-content .btn-gold {
+        margin-bottom: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Gaming Hub</a>
+      <button
+        class="navbar-toggler text-white border-0 shadow-none"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navMenu"
+      >
+        <i class="bi bi-list fs-1 text-white"></i>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="ps5.html">PS5</a></li>
+          <li class="nav-item"><a class="nav-link" href="switch.html">Switch</a></li>
+          <li class="nav-item"><a class="nav-link" href="xbox.html">Xbox</a></li>
+          <li class="nav-item"><a class="nav-link" href="game_library.html">Games</a></li>
+          <li class="nav-item"><a class="nav-link" href="compare.html">Compare</a></li>
+          <li class="nav-item"><a class="nav-link active" href="news.html">News</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+            <a class="btn btn-gold" href="#news-highlights">Explore News</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero-banner">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-subtitle">Gaming Updates</div>
+        <h1 class="hero-title">Latest Console News</h1>
+        <p class="hero-text">
+          Explore recent updates, trends, and highlights related to modern gaming consoles,
+          player preferences, and platform development in one clean and modern news hub.
+        </p>
+        <a href="#news-highlights" class="btn btn-gold me-2">View Highlights</a>
+        <a href="compare.html" class="btn btn-outline-gold">Compare Consoles</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="news-highlights">
+    <div class="container">
+      <h2 class="section-title">Gaming News Highlights</h2>
+      <p class="section-subtitle">
+        This section presents gaming news in a clean card layout so users can quickly browse
+        current topics and understand what is happening across the console market.
+      </p>
+
+      <div class="news-panel">
+        <div class="news-toolbar">
+          <div class="news-meta-box">
+            <div class="meta-item">
+              <span class="meta-label">News Source</span>
+              <div class="meta-value">JSONPlaceholder Restful API with jQuery AJAX</div>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Last Updated</span>
+              <div class="meta-value" id="last-updated">Not loaded yet</div>
+            </div>
+          </div>
+
+          <div class="news-action-box">
+            <button type="button" class="btn-refresh" id="refresh-news">
+              <i class="bi bi-arrow-clockwise me-2"></i>Refresh News
+            </button>
+          </div>
+        </div>
+
+        <div id="api-status" class="status-box status-loading show">Loading latest gaming news...</div>
+      </div>
+
+      <div class="news-grid" id="news-grid">
+        <article class="news-card">
+          <div class="news-image" style="background-image: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80');"></div>
+          <div class="news-body">
+            <span class="news-tag">Console Trend</span>
+            <h3 class="news-title">Performance Still Matters Most</h3>
+            <p class="news-text">
+              Players continue to value strong graphics, smooth gameplay, and fast loading
+              when choosing a console, especially for premium next-generation experiences.
+            </p>
+            <a class="btn btn-outline-gold" href="compare.html">Read More</a>
+          </div>
+        </article>
+
+        <article class="news-card">
+          <div class="news-image" style="background-image: url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=80');"></div>
+          <div class="news-body">
+            <span class="news-tag">Market Update</span>
+            <h3 class="news-title">Digital Buying Continues To Grow</h3>
+            <p class="news-text">
+              Digital game purchases and subscription ecosystems keep expanding across the
+              gaming industry, changing how users build their libraries.
+            </p>
+            <a class="btn btn-outline-gold" href="game_library.html">Read More</a>
+          </div>
+        </article>
+
+        <article class="news-card">
+          <div class="news-image" style="background-image: url('https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1200&q=80');"></div>
+          <div class="news-body">
+            <span class="news-tag">Player Interest</span>
+            <h3 class="news-title">Portable Gaming Remains Popular</h3>
+            <p class="news-text">
+              Portable and hybrid systems stay attractive for users who want flexibility,
+              convenience, and gaming on the move.
+            </p>
+            <a class="btn btn-outline-gold" href="switch.html">Read More</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <h4 class="footer-title">Gaming Hub</h4>
+          <p class="footer-text">
+            A premium gaming console website that introduces PS5, Nintendo Switch,
+            and Xbox through modern design, organized content, and responsive
+            front-end development.
+          </p>
+        </div>
+
+        <div class="col-lg-4">
+          <h4 class="footer-title">Quick Links</h4>
+          <div><a class="footer-link" href="index.html">Home</a></div>
+          <div><a class="footer-link" href="game_library.html">Games</a></div>
+          <div><a class="footer-link" href="compare.html">Compare</a></div>
+          <div><a class="footer-link" href="news.html">News</a></div>
+          <div><a class="footer-link" href="contact.html">Contact</a></div>
+        </div>
+
+        <div class="col-lg-4">
+          <h4 class="footer-title">Follow Us</h4>
+          <div class="social-icons mb-3">
+            <a href="#"><i class="bi bi-facebook"></i></a>
+            <a href="#"><i class="bi bi-instagram"></i></a>
+            <a href="#"><i class="bi bi-youtube"></i></a>
+            <a href="#"><i class="bi bi-twitter-x"></i></a>
+          </div>
+          <p class="footer-text">Email: gaminghub@example.com</p>
+          <p class="footer-text">Phone: +60 12-345 6789</p>
+        </div>
+      </div>
+
+      <div class="copyright">
+        © 2026 Gaming Hub. All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    $(document).ready(function () {
+      const imagePool = [
+        'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80',
+        'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=80',
+        'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1200&q=80',
+        'https://images.unsplash.com/photo-1605901309584-818e25960a8f?auto=format&fit=crop&w=1200&q=80',
+        'https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?auto=format&fit=crop&w=1200&q=80',
+        'https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?auto=format&fit=crop&w=1200&q=80'
+      ];
+
+      const tagPool = [
+        'API Update',
+        'Gaming Trend',
+        'Industry News',
+        'Platform Update',
+        'Player Focus',
+        'Console Market'
+      ];
+
+      function formatLastUpdated() {
+        const now = new Date();
+        return now.toLocaleString('en-MY', {
+          year: 'numeric',
+          month: 'short',
+          day: 'numeric',
+          hour: 'numeric',
+          minute: '2-digit',
+          hour12: true
+        });
+      }
+
+      function setStatus(type, message) {
+        $('#api-status')
+          .removeClass('status-loading status-success status-error')
+          .addClass('show');
+
+        if (type === 'loading') {
+          $('#api-status').addClass('status-loading').html('<i class="bi bi-arrow-repeat me-2"></i>' + message);
+        } else if (type === 'success') {
+          $('#api-status').addClass('status-success').html('<i class="bi bi-check-circle me-2"></i>' + message);
+        } else if (type === 'error') {
+          $('#api-status').addClass('status-error').html('<i class="bi bi-exclamation-triangle me-2"></i>' + message);
+        }
+      }
+
+      function truncateText(text, maxLength) {
+        if (!text) return '';
+        return text.length > maxLength ? text.substring(0, maxLength).trim() + '...' : text;
+      }
+
+      function buildCard(post, index) {
+        const title = truncateText(post.title.charAt(0).toUpperCase() + post.title.slice(1), 65);
+        const body = truncateText(post.body.charAt(0).toUpperCase() + post.body.slice(1), 150);
+        const image = imagePool[index % imagePool.length];
+        const tag = tagPool[index % tagPool.length];
+
+        return `
+          <article class="news-card">
+            <div class="news-image" style="background-image: url('${image}');"></div>
+            <div class="news-body">
+              <span class="news-tag">${tag}</span>
+              <h3 class="news-title">${title}</h3>
+              <p class="news-text">${body}</p>
+              <a class="btn btn-outline-gold" href="game_library.html">Read More</a>
+            </div>
+          </article>
+        `;
+      }
+
+      function loadNews() {
+        setStatus('loading', 'Loading latest gaming news...');
+        $('#refresh-news').prop('disabled', true).html('<i class="bi bi-arrow-repeat me-2"></i>Loading...');
+        $('#news-grid').empty();
+
+        $('#news-grid').append(`
+          <article class="news-card">
+            <div class="news-image" style="background-image: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80');"></div>
+            <div class="news-body">
+              <span class="news-tag">Featured</span>
+              <h3 class="news-title">Gaming News Feed Is Refreshing</h3>
+              <p class="news-text">
+                Please wait while the latest gaming-related updates are being loaded from the external API source.
+              </p>
+              <a class="btn btn-outline-gold" href="compare.html">Read More</a>
+            </div>
+          </article>
+        `);
+
+        /* Restful API implementation using jQuery */
+        $.ajax({
+          url: 'https://jsonplaceholder.typicode.com/posts?_limit=6',
+          method: 'GET',
+          dataType: 'json',
+          timeout: 10000,
+          success: function (data) {
+            $('#news-grid').empty();
+
+            $.each(data, function (index, post) {
+              $('#news-grid').append(buildCard(post, index));
+            });
+
+            $('#last-updated').text(formatLastUpdated());
+            setStatus('success', 'Latest gaming news loaded successfully.');
+          },
+          error: function () {
+            $('#news-grid').empty();
+
+            $('#news-grid').append(`
+              <article class="news-card">
+                <div class="news-image" style="background-image: url('https://images.unsplash.com/photo-1605901309584-818e25960a8f?auto=format&fit=crop&w=1200&q=80');"></div>
+                <div class="news-body">
+                  <span class="news-tag">Service Notice</span>
+                  <h3 class="news-title">Unable To Load Latest News</h3>
+                  <p class="news-text">
+                    The external API is temporarily unavailable. Please try again using the Refresh News button.
+                  </p>
+                  <button type="button" class="btn btn-outline-gold" id="retry-inline-btn">Try Again</button>
+                </div>
+              </article>
+            `);
+
+            $('#last-updated').text('Unavailable');
+            setStatus('error', 'We could not load the latest gaming news at the moment. Please try again.');
+          },
+          complete: function () {
+            $('#refresh-news').prop('disabled', false).html('<i class="bi bi-arrow-clockwise me-2"></i>Refresh News');
+          }
+        });
+      }
+
+      $('#refresh-news').on('click', function () {
+        loadNews();
+      });
+
+      $(document).on('click', '#retry-inline-btn', function () {
+        loadNews();
+      });
+
+      loadNews();
+    });
+  </script>
+</body>
+</html>
