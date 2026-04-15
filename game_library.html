@@ -11,18 +11,17 @@
 
   <style>
     :root {
-      --bg-black:   #0b0b0b;
-      --gold:       #d4af37;
+      --bg-black: #0b0b0b;
+      --gold: #d4af37;
       --gold-hover: #f0cf65;
-      --white:      #ffffff;
-      --text-gray:  #cfcfcf;
-      --border:     rgba(212, 175, 55, 0.25);
-
+      --white: #ffffff;
+      --text-gray: #cfcfcf;
+      --border: rgba(212, 175, 55, 0.25);
       --nintendo-red: #e4000f;
-      --ps5-blue:     #003791;
-      --ps5-accent:   #00aaff;
-      --xbox-green:   #107c10;
-      --xbox-accent:  #52b043;
+      --ps5-blue: #003791;
+      --ps5-accent: #00aaff;
+      --xbox-green: #107c10;
+      --xbox-accent: #52b043;
     }
 
     * { box-sizing: border-box; }
@@ -69,8 +68,8 @@
     }
 
     .nav-link:hover,
-    .nav-link.active { 
-        color: var(--gold) !important; 
+    .nav-link.active {
+      color: var(--gold) !important;
     }
 
     .btn-gold {
@@ -124,9 +123,9 @@
       padding-top: 90px;
     }
 
-    .hero-content { 
-        max-width: 720px; 
-        padding: 60px 0; 
+    .hero-content {
+      max-width: 720px;
+      padding: 60px 0;
     }
 
     .hero-subtitle {
@@ -182,6 +181,7 @@
     }
 
     .search-wrap input::placeholder { color: var(--text-gray); }
+
     .search-wrap input:focus {
       border-color: var(--gold);
       box-shadow: 0 0 20px rgba(212, 175, 55, 0.1);
@@ -214,17 +214,19 @@
     .console-section::before {
       content: '';
       position: absolute;
-      left: 0; top: 0; bottom: 0;
+      left: 0;
+      top: 0;
+      bottom: 0;
       width: 4px;
     }
 
     .section-nintendo::before { background: var(--nintendo-red); }
-    .section-ps5::before      { background: linear-gradient(180deg, var(--ps5-blue), var(--ps5-accent)); }
-    .section-xbox::before     { background: linear-gradient(180deg, var(--xbox-green), var(--xbox-accent)); }
+    .section-ps5::before { background: linear-gradient(180deg, var(--ps5-blue), var(--ps5-accent)); }
+    .section-xbox::before { background: linear-gradient(180deg, var(--xbox-green), var(--xbox-accent)); }
 
     .section-nintendo { background: linear-gradient(180deg, rgba(228,0,15,0.04) 0%, transparent 40%); }
-    .section-ps5      { background: linear-gradient(180deg, rgba(0,55,145,0.06) 0%, transparent 40%); }
-    .section-xbox     { background: linear-gradient(180deg, rgba(16,124,16,0.05) 0%, transparent 40%); }
+    .section-ps5 { background: linear-gradient(180deg, rgba(0,55,145,0.06) 0%, transparent 40%); }
+    .section-xbox { background: linear-gradient(180deg, rgba(16,124,16,0.05) 0%, transparent 40%); }
 
     .section-header {
       display: flex;
@@ -235,17 +237,20 @@
     }
 
     .console-logo {
-      width: 52px; height: 52px;
+      width: 52px;
+      height: 52px;
       border-radius: 12px;
-      display: flex; align-items: center; justify-content: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       font-size: 1.5rem;
       flex-shrink: 0;
       color: var(--white);
     }
 
     .logo-nintendo { background: var(--nintendo-red); }
-    .logo-ps5      { background: var(--ps5-blue); }
-    .logo-xbox     { background: var(--xbox-green); }
+    .logo-ps5 { background: var(--ps5-blue); }
+    .logo-xbox { background: var(--xbox-green); }
 
     .section-title-block h2 {
       font-family: 'Montserrat', sans-serif;
@@ -272,14 +277,17 @@
 
     .slide-btn {
       flex-shrink: 0;
-      width: 42px; height: 42px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       border: 1.5px solid var(--border);
       background: linear-gradient(180deg, #171717, #0f0f0f);
       color: var(--white);
       font-size: 1.2rem;
       cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       transition: background 0.2s, border-color 0.2s, transform 0.15s;
       z-index: 2;
       font-family: 'Poppins', sans-serif;
@@ -287,8 +295,8 @@
 
     .slide-btn:hover { transform: scale(1.1); }
     .section-nintendo .slide-btn:hover { background: var(--nintendo-red); border-color: var(--nintendo-red); }
-    .section-ps5      .slide-btn:hover { background: var(--ps5-blue);     border-color: var(--ps5-blue);     }
-    .section-xbox     .slide-btn:hover { background: var(--xbox-green);   border-color: var(--xbox-green);   }
+    .section-ps5 .slide-btn:hover { background: var(--ps5-blue); border-color: var(--ps5-blue); }
+    .section-xbox .slide-btn:hover { background: var(--xbox-green); border-color: var(--xbox-green); }
 
     .slider-track-wrap {
       flex: 1;
@@ -349,9 +357,9 @@
       justify-content: center;
       position: relative;
     }
-    
+
     .game-thumb::before {
-      content: '\F4FE'; /* bi-camera */
+      content: '\F4FE';
       font-family: 'bootstrap-icons';
       font-size: 2rem;
       color: rgba(212, 175, 55, 0.2);
@@ -367,10 +375,9 @@
       position: relative;
       z-index: 1;
     }
-    
+
     .game-thumb img[src=""] { visibility: hidden; }
 
-   
     .game-info {
       padding: 16px 16px 10px;
       flex: 1;
@@ -402,7 +409,12 @@
       margin-bottom: 6px;
     }
 
-    .game-meta { display: flex; flex-direction: column; gap: 3px; }
+    .game-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
     .game-date, .game-price {
       font-size: 0.8rem;
       color: var(--text-gray);
@@ -426,9 +438,9 @@
       transition: background 0.2s, color 0.2s;
       color: var(--gold);
     }
+
     .btn-details:hover { background: var(--gold); color: #000; }
 
-    
     .more-card {
       min-width: 140px;
       flex-shrink: 0;
@@ -453,16 +465,20 @@
       padding: 24px 16px;
       border-radius: 16px;
       transition: color 0.2s;
-      width: 100%; height: 100%;
+      width: 100%;
+      height: 100%;
       justify-content: center;
       text-transform: uppercase;
     }
 
     .btn-more .more-icon {
-      width: 42px; height: 42px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       border: 1.5px solid var(--border);
-      display: flex; align-items: center; justify-content: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       font-size: 1rem;
       color: var(--gold);
       transition: border-color 0.2s, background 0.2s;
@@ -475,7 +491,8 @@
 
     .modal-overlay {
       display: none;
-      position: fixed; inset: 0;
+      position: fixed;
+      inset: 0;
       background: rgba(0, 0, 0, 0.85);
       z-index: 9999;
       backdrop-filter: blur(6px);
@@ -485,6 +502,7 @@
     }
 
     .modal-overlay.active { display: flex; }
+
     .modal-box {
       background: linear-gradient(180deg, #1a1a1a, #0f0f0f);
       border: 1px solid var(--border);
@@ -498,13 +516,23 @@
       overflow-y: auto;
     }
 
-    @keyframes modalIn { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-    .modal-close {
-      position: absolute; top: 14px; right: 18px;
-      background: none; border: none;
-      color: var(--text-gray);
-      font-size: 1.5rem; cursor: pointer; line-height: 1;
+    @keyframes modalIn {
+      from { transform: scale(0.92); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
     }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      background: none;
+      border: none;
+      color: var(--text-gray);
+      font-size: 1.5rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
     .modal-close:hover { color: var(--gold); }
 
     .modal-img-wrap {
@@ -530,7 +558,8 @@
     }
 
     .modal-img-wrap img {
-      width: 100%; height: 100%;
+      width: 100%;
+      height: 100%;
       object-fit: cover;
       display: block;
       position: relative;
@@ -562,7 +591,13 @@
       letter-spacing: 0.5px;
     }
 
-    .modal-desc { color: var(--text-gray); font-size: 0.93rem; line-height: 1.8; margin-bottom: 18px; }
+    .modal-desc {
+      color: var(--text-gray);
+      font-size: 0.93rem;
+      line-height: 1.8;
+      margin-bottom: 18px;
+    }
+
     .modal-detail-row {
       display: flex;
       justify-content: space-between;
@@ -571,8 +606,16 @@
       font-size: 0.9rem;
     }
 
-    .modal-detail-label { color: var(--text-gray); font-family: 'Poppins', sans-serif; }
-    .modal-detail-value { font-weight: 700; font-family: 'Montserrat', sans-serif; color: var(--gold); }
+    .modal-detail-label {
+      color: var(--text-gray);
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .modal-detail-value {
+      font-weight: 700;
+      font-family: 'Montserrat', sans-serif;
+      color: var(--gold);
+    }
 
     .no-results {
       display: none;
@@ -610,11 +653,13 @@
     }
 
     .footer-link:hover { color: var(--gold); }
+
     .social-icons a {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 44px; height: 44px;
+      width: 44px;
+      height: 44px;
       border: 1px solid var(--border);
       border-radius: 50%;
       color: var(--white);
@@ -624,7 +669,12 @@
       font-size: 1rem;
     }
 
-    .social-icons a:hover { background: var(--gold); color: #000; border-color: var(--gold); }
+    .social-icons a:hover {
+      background: var(--gold);
+      color: #000;
+      border-color: var(--gold);
+    }
+
     .copyright {
       border-top: 1px solid rgba(255,255,255,0.08);
       margin-top: 35px;
@@ -647,8 +697,7 @@
   <nav class="navbar navbar-expand-lg fixed-top">
     <div class="container">
       <a class="navbar-brand" href="index.html">Gaming Hub</a>
-      <button class="navbar-toggler text-white border-0 shadow-none" type="button"
-              data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <button class="navbar-toggler text-white border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
         <i class="bi bi-list fs-1 text-white"></i>
       </button>
       <div class="collapse navbar-collapse" id="navMenu">
@@ -675,7 +724,7 @@
         <div class="hero-subtitle">Games Explore</div>
         <h1 class="hero-title">Explore Best Games On Each Platform</h1>
         <p class="hero-text">
-          Discover the games you want, from exclusive blockbusters to innovative indies, 
+          Discover the games you want, from exclusive blockbusters to innovative indies,
           all brought to life with the power of the PS5, Nintendo Switch and Xbox console.
         </p>
         <a href="#nintendo" class="btn btn-gold me-2">View Nintendo Games</a>
@@ -686,38 +735,31 @@
   </section>
 
   <div class="search-section">
-  <div class="container">
+    <div class="container">
+      <div class="search-wrap">
+        <input type="text" id="search-input" placeholder="Search games across all consoles…" autocomplete="off"/>
+        <span class="search-icon"><i class="bi bi-search"></i></span>
+      </div>
 
-    <div class="search-wrap">
-      <input type="text" id="search-input"
-             placeholder="Search games across all consoles…" autocomplete="off"/>
-      <span class="search-icon"><i class="bi bi-search"></i></span>
+      <p style="text-align:center; color:#cfcfcf; margin-top:12px;">
+        This search uses <strong>sessionStorage</strong> to save your keyword only during this session.
+      </p>
+
+      <div id="last-search-box" style="display:none; text-align:center; margin-top:8px;">
+        Your last search in this session:
+        <strong id="last-search-text" style="color:#d4af37;"></strong>
+      </div>
+
+      <div style="text-align:center; margin-top:10px;">
+        <button class="btn btn-outline-gold btn-sm" id="clear-session-search">
+          Clear Session Search
+        </button>
+      </div>
+
+      <div id="search-hint" style="text-align:center; margin-top:10px;"></div>
     </div>
-
-    <p style="text-align:center; color:#cfcfcf; margin-top:12px;">
-      This search uses <strong>sessionStorage</strong> to save your keyword only during this session.
-    </p>
-
-    <div id="last-search-box" style="display:none; text-align:center; margin-top:8px;">
-      Your last search in this session:
-      <strong id="last-search-text" style="color:#d4af37;"></strong>
-    </div>
-
-    <div style="text-align:center; margin-top:10px;">
-      <button class="btn btn-outline-gold btn-sm" id="clear-session-search">
-        Clear Session Search
-      </button>
-    </div>
-
-    <div id="search-hint" style="text-align:center; margin-top:10px;"></div>
-
-  </div>
-</div>
   </div>
 
-  <!-- ══════════════════════════════════════════
-       NINTENDO SWITCH SECTION
-  ══════════════════════════════════════════ -->
   <section class="console-section section-nintendo" id="nintendo">
     <div class="container">
       <div class="section-header">
@@ -737,7 +779,6 @@
 
             <div class="game-card" data-title="The Legend of Zelda: Tears of the Kingdom" data-console="Nintendo Switch">
               <div class="game-thumb">
-                <!-- Replace src="" with your image path -->
                 <img src="https://www.nintendo.com/my/switch/axn7/sns.png" alt="Zelda: Tears of the Kingdom">
               </div>
               <div class="game-info">
@@ -858,9 +899,6 @@
     </div>
   </section>
 
-  <!-- ══════════════════════════════════════════
-       PLAYSTATION 5 SECTION
-  ══════════════════════════════════════════ -->
   <section class="console-section section-ps5" id="ps5">
     <div class="container">
       <div class="section-header">
@@ -1000,9 +1038,6 @@
     </div>
   </section>
 
-  <!-- ══════════════════════════════════════════
-       XBOX SERIES X SECTION
-  ══════════════════════════════════════════ -->
   <section class="console-section section-xbox" id="xbox">
     <div class="container">
       <div class="section-header">
@@ -1177,7 +1212,6 @@
   <div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
     <div class="modal-box" id="modal-content">
       <button class="modal-close" onclick="closeModal(null)">✕</button>
-      <!-- Image area replaces the old emoji -->
       <div class="modal-img-wrap">
         <img src="" alt="" id="modal-img">
       </div>
@@ -1204,179 +1238,188 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script>
-  const state = {
-    nintendo: { index: 0 },
-    ps5: { index: 0 },
-    xbox: { index: 0 }
-  };
+  <script>
+    const state = {
+      nintendo: { index: 0 },
+      ps5: { index: 0 },
+      xbox: { index: 0 }
+    };
 
-  function getCardWidth(sectionId) {
-    const track = document.getElementById('track-' + sectionId);
-    const card = track.querySelector('.game-card');
-    if (!card) return 240;
-    return card.offsetWidth + 20;
-  }
-
-  function getVisibleCount(sectionId) {
-    const wrap = document.getElementById('track-' + sectionId).parentElement;
-    return Math.floor(wrap.offsetWidth / getCardWidth(sectionId));
-  }
-
-  function getTotalCards(sectionId) {
-    const track = document.getElementById('track-' + sectionId);
-    return track.querySelectorAll('.game-card:not(.hidden)').length + 1;
-  }
-
-  function slide(sectionId, dir) {
-    const s = state[sectionId];
-    const track = document.getElementById('track-' + sectionId);
-    const cardW = getCardWidth(sectionId);
-    const vis = getVisibleCount(sectionId);
-    const total = getTotalCards(sectionId);
-    const max = Math.max(0, total - vis);
-
-    s.index = Math.max(0, Math.min(s.index + dir, max));
-    track.style.transform = `translateX(-${s.index * cardW}px)`;
-    updateProgress(sectionId, s.index, max);
-  }
-
-  function updateProgress(sectionId, idx, max) {
-    const bar = document.getElementById('progress-' + sectionId);
-    const pct = max === 0 ? 100 : Math.round(20 + 80 * (idx / max));
-    bar.style.width = pct + '%';
-  }
-
-  const searchInput = document.getElementById('search-input');
-  const lastSearchBox = document.getElementById('last-search-box');
-const lastSearchText = document.getElementById('last-search-text');
-const clearSessionBtn = document.getElementById('clear-session-search');
-
-  function applySearch(q) {
-    const hint = document.getElementById('no-results');
-    let found = 0;
-
-    document.querySelectorAll('.game-card').forEach(card => {
-      const title = card.dataset.title.toLowerCase();
-      const console_ = card.dataset.console.toLowerCase();
-      const match = !q || title.includes(q) || console_.includes(q);
-      card.classList.toggle('hidden', !match);
-      if (match) found++;
-    });
-
-    ['nintendo', 'ps5', 'xbox'].forEach(id => {
-      state[id].index = 0;
-      const track = document.getElementById('track-' + id);
-      track.style.transform = 'translateX(0)';
-      updateProgress(id, 0, Math.max(0, getTotalCards(id) - getVisibleCount(id)));
-    });
-
-    hint.style.display = q && found === 0 ? 'block' : 'none';
-    if (q) {
-  lastSearchText.textContent = q;
-  lastSearchBox.style.display = 'block';
-} else {
-  lastSearchBox.style.display = 'none';
-}
-
-    const searchHint = document.getElementById('search-hint');
-    searchHint.textContent = q && found > 0
-      ? `${found} game${found > 1 ? 's' : ''} found`
-      : '';
-  }
-
-  searchInput.addEventListener('input', function () {
-    const q = this.value.trim().toLowerCase();
-    sessionStorage.setItem('gameSearch', q);
-    applySearch(q);
-  });
-
-  const games = {
-    'zelda-totk': { img: 'https://www.nintendo.com/my/switch/axn7/sns.png', title: "The Legend of Zelda: Tears of the Kingdom", console: "Nintendo Switch", desc: "Continue Link's epic quest across the skies and depths of Hyrule in this massive open-world adventure sequel.", date: "May 12, 2023", price: "RM 245", genre: "Action-Adventure", players: "1 Player" },
-    'mario-wonder': { img: 'https://eloutput.com/wp-content/uploads/2023/06/super-mario-bros-wonder.jpg', title: "Super Mario Bros. Wonder", console: "Nintendo Switch", desc: "Explore a magical side-scrolling adventure where Wonder Flowers transform levels in unexpected, mind-bending ways.", date: "Oct 20, 2023", price: "RM 229", genre: "Platformer", players: "1–4 Players" },
-    'pokemon-sv': { img: 'https://www.nintendo.com/th/switch/scarlet_violet/img/hero_tb.jpg', title: "Pokémon Scarlet & Violet", console: "Nintendo Switch", desc: "Embark on an open-world Pokémon journey in the Paldea region, catching, battling, and exploring freely.", date: "Nov 18, 2022", price: "RM 229", genre: "RPG", players: "1–4 Players" },
-    'splatoon3': { img: 'https://static0.gamerantimages.com/wordpress/wp-content/uploads/2024/07/splatoon-3-august-2024-splatfest.jpg', title: "Splatoon 3", console: "Nintendo Switch", desc: "Cover the battlefield in ink and outmaneuver rivals in Inkopolis' most chaotic turf war yet.", date: "Sep 9, 2022", price: "RM 229", genre: "Third-Person Shooter", players: "1–8 Players" },
-    'acnh': { img: 'https://assets.nintendo.com/image/upload/f_auto/q_auto/dpr_1.5/ncom/software/switch/70010000027619/9989957eae3a6b545194c42fec2071675c34aadacd65e6b33fdfe7b3b6a86c3a', title: "Animal Crossing: New Horizons", console: "Nintendo Switch", desc: "Build your dream island paradise, befriend animal villagers, and live life at your own relaxing pace.", date: "Mar 20, 2020", price: "RM 229", genre: "Social Simulation", players: "1–8 Players" },
-    'mk8': { img: 'https://img-eshop.cdn.nintendo.net/i/c6746200f54a1b6f2626f0ccf911d94a57f98bfc1d06b158b59c32d8e13df9b2.jpg', title: "Mario Kart 8 Deluxe", console: "Nintendo Switch", desc: "Race across 96 courses with beloved Nintendo characters, items, and fast-paced kart action.", date: "Jan 17, 2020", price: "RM 229", genre: "Racing", players: "1–12 Players" },
-    'metroid-dread': { img: 'https://www.nintendo.com/my/switch/ayl8/img/hero.jpg', title: "Metroid Dread", console: "Nintendo Switch", desc: "Samus Aran faces her deadliest mission yet on planet ZDR, hunted by relentless E.M.M.I. robots.", date: "Oct 8, 2021", price: "RM 229", genre: "Action-Adventure", players: "1 Player" },
-    'gow-ragnarok': { img: 'https://cdn.wccftech.com/wp-content/uploads/2022/07/dIQGI36BxDE-HD-HD-scaled.jpg', title: "God of War: Ragnarök", console: "PlayStation 5", desc: "Kratos and Atreus journey across the Nine Realms preparing for the prophesied Norse apocalypse.", date: "Nov 9, 2022", price: "RM 299", genre: "Action RPG", players: "1 Player" },
-    'spiderman2': { img: 'https://i.ytimg.com/vi/9fVYKsEmuRo/maxresdefault.jpg', title: "Marvel's Spider-Man 2", console: "PlayStation 5", desc: "Play as both Peter Parker and Miles Morales in a high-stakes battle against Kraven the Hunter and Venom.", date: "Oct 20, 2023", price: "RM 279", genre: "Action-Adventure", players: "1 Player" },
-    'demons-souls': { img: 'https://i.ytimg.com/vi/qjZIw0VUezU/maxresdefault.jpg', title: "Demon's Souls", console: "PlayStation 5", desc: "A stunning remake of the legendary FromSoftware challenge — explore Boletaria and face its twisted demons.", date: "Nov 12, 2020", price: "RM 249", genre: "Action RPG", players: "1 Player" },
-    'returnal': { img: 'https://i.ytimg.com/vi_webp/7tO6sq3gJyI/maxresdefault.webp', title: "Returnal", console: "PlayStation 5", desc: "A bullet-hell roguelite set on an alien planet where astronaut Selene relives death and resurrection.", date: "Apr 30, 2021", price: "RM 259", genre: "Roguelite Shooter", players: "1 Player" },
-    'horizon-fw': { img: 'https://www.thedad.com/wp-content/uploads/2021/05/Horizon-Forbidden-West.jpg', title: "Horizon Forbidden West", console: "PlayStation 5", desc: "Aloy ventures west into uncharted territory to uncover the secrets behind a mysterious plague threatening life.", date: "Feb 18, 2022", price: "RM 269", genre: "Action RPG", players: "1 Player" },
-    'ff16': { img: 'https://i.ytimg.com/vi/UfP_3UD5qF8/maxresdefault.jpg', title: "Final Fantasy XVI", console: "PlayStation 5", desc: "A bold new chapter for the series — a dark political fantasy with real-time action combat and epic Eikon battles.", date: "Jun 22, 2023", price: "RM 299", genre: "Action RPG", players: "1 Player" },
-    'ratchet': { img: 'https://i.ytimg.com/vi/d9CwZAHnqyo/maxresdefault.jpg', title: "Ratchet & Clank: Rift Apart", console: "PlayStation 5", desc: "Blast through dimensions with Ratchet, Clank, and newcomer Rivet in a dazzling showcase of PS5 power.", date: "Jun 11, 2021", price: "RM 259", genre: "Action Platformer", players: "1 Player" },
-    'halo-infinite': { img: 'https://gamingbolt.com/wp-content/uploads/2020/07/halo-infinite.jpg', title: "Halo Infinite", console: "Xbox Series X", desc: "Master Chief returns in an open-world Halo adventure — campaign plus free-to-play multiplayer.", date: "Dec 9, 2021", price: "RM 249", genre: "First-Person Shooter", players: "1–12 Players" },
-    'forza-h5': { img: 'https://gameranx.com/wp-content/uploads/2021/08/ForzaHorizon5_KeyArt_Horiz_RGB_Final.jpg', title: "Forza Horizon 5", console: "Xbox Series X", desc: "Race through the stunning landscapes of Mexico in the most beautiful and expansive Forza Horizon yet.", date: "Nov 9, 2021", price: "RM 259", genre: "Racing", players: "1–12 Players" },
-    'flight-sim': { img: 'https://flightsimulator.azureedge.net/wp-content/uploads/2024/09/MSFS2024_Wallpaper_Desktop-Wide_2560x1440_RGB.jpg', title: "Microsoft Flight Simulator", console: "Xbox Series X", desc: "Pilot any aircraft across a living, breathing recreation of Earth powered by real-world data and Azure AI.", date: "Jul 27, 2021", price: "RM 239", genre: "Simulation", players: "1 Player" },
-    'fable': { img: 'https://xboxwire.thesourcemediaassets.com/sites/2/2026/01/Fable-1d7afa2bb23f9d385292.jpg', title: "Fable", console: "Xbox Series X", desc: "A reimagined Fable set in a whimsical, humorous world — forge your hero's legend through choice and adventure.", date: "TBA 2025", price: "TBA", genre: "Action RPG", players: "1 Player" },
-    'starfield': { img: 'https://assets.games.gg/medium_complete_starfield_missions_guide_every_quest_and_dlc_explained_og_27ef38a420.webp', title: "Starfield", console: "Xbox Series X", desc: "Bethesda's first new universe in 25 years — explore over 1,000 planets across the galaxy as a space explorer.", date: "Sep 6, 2023", price: "RM 269", genre: "Action RPG", players: "1 Player" },
-    'sea-of-thieves': { img: 'https://th.bing.com/th/id/OIP.2sWnAY99MmI_0bj22VQxoAHaEK?w=325&h=182&c=7&r=0&o=7&pid=1.7&rm=3', title: "Sea of Thieves", console: "Xbox Series X", desc: "Set sail on a shared pirate world with friends — hunt treasure, battle ships, and forge your legend.", date: "Mar 20, 2018", price: "RM 199", genre: "Action-Adventure", players: "1–4 Players" },
-    'gears5': { img: 'https://wallpapers.com/images/hd/gears-of-war-5-background-c5ov4m5c6depev95.jpg', title: "Gears 5", console: "Xbox Series X", desc: "Kait Diaz uncovers dark secrets in the most ambitious Gears game yet — with stunning visuals and co-op campaign.", date: "Sep 10, 2019", price: "RM 199", genre: "Third-Person Shooter", players: "1–5 Players" }
-  };
-
-  const badgeColors = {
-    'Nintendo Switch': { bg: 'rgba(228,0,15,0.15)', border: 'rgba(228,0,15,0.4)', text: '#ff4444' },
-    'PlayStation 5': { bg: 'rgba(0,55,145,0.15)', border: 'rgba(0,55,145,0.4)', text: '#4488ff' },
-    'Xbox Series X': { bg: 'rgba(16,124,16,0.15)', border: 'rgba(16,124,16,0.4)', text: '#52b043' }
-  };
-
-  function openModal(id) {
-    const g = games[id];
-    if (!g) return;
-
-    document.getElementById('modal-title').textContent = g.title;
-    document.getElementById('modal-desc').textContent = g.desc;
-    document.getElementById('modal-date').textContent = g.date;
-    document.getElementById('modal-price').textContent = g.price;
-    document.getElementById('modal-genre').textContent = g.genre;
-    document.getElementById('modal-players').textContent = g.players;
-
-    const modalImg = document.getElementById('modal-img');
-    modalImg.src = g.img || '';
-    modalImg.alt = g.title;
-
-    const badge = document.getElementById('modal-badge');
-    const bc = badgeColors[g.console] || {};
-    badge.textContent = g.console;
-    badge.style.background = bc.bg || 'rgba(212,175,55,0.12)';
-    badge.style.borderColor = bc.border || 'rgba(212,175,55,0.25)';
-    badge.style.color = bc.text || '#d4af37';
-
-    document.getElementById('modal-overlay').classList.add('active');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeModal(event) {
-    if (event && event.target !== document.getElementById('modal-overlay')) return;
-    document.getElementById('modal-overlay').classList.remove('active');
-    document.body.style.overflow = '';
-  }
-
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') closeModal(null);
-  });
-
-  window.addEventListener('load', () => {
-    ['nintendo', 'ps5', 'xbox'].forEach(id => {
-      const max = Math.max(0, getTotalCards(id) - getVisibleCount(id));
-      updateProgress(id, 0, max);
-    });
-
-    const savedSearch = sessionStorage.getItem('gameSearch');
-    if (savedSearch) {
-      searchInput.value = savedSearch;
-      applySearch(savedSearch);
+    function getCardWidth(sectionId) {
+      const track = document.getElementById('track-' + sectionId);
+      const card = track.querySelector('.game-card');
+      if (!card) return 240;
+      return card.offsetWidth + 20;
     }
 
-  });
+    function getVisibleCount(sectionId) {
+      const wrap = document.getElementById('track-' + sectionId).parentElement;
+      return Math.floor(wrap.offsetWidth / getCardWidth(sectionId));
+    }
 
-   clearSessionBtn.addEventListener('click', function () {
-  sessionStorage.removeItem('gameSearch');
-  searchInput.value = '';
-  lastSearchBox.style.display = 'none';
-  applySearch('');
-});
-</script>
+    function getTotalCards(sectionId) {
+      const track = document.getElementById('track-' + sectionId);
+      return track.querySelectorAll('.game-card:not(.hidden)').length + 1;
+    }
+
+    function slide(sectionId, dir) {
+      const s = state[sectionId];
+      const track = document.getElementById('track-' + sectionId);
+      const cardW = getCardWidth(sectionId);
+      const vis = getVisibleCount(sectionId);
+      const total = getTotalCards(sectionId);
+      const max = Math.max(0, total - vis);
+
+      s.index = Math.max(0, Math.min(s.index + dir, max));
+      track.style.transform = `translateX(-${s.index * cardW}px)`;
+      updateProgress(sectionId, s.index, max);
+    }
+
+    function updateProgress(sectionId, idx, max) {
+      const bar = document.getElementById('progress-' + sectionId);
+      const pct = max === 0 ? 100 : Math.round(20 + 80 * (idx / max));
+      bar.style.width = pct + '%';
+    }
+
+    const searchInput = document.getElementById('search-input');
+    const lastSearchBox = document.getElementById('last-search-box');
+    const lastSearchText = document.getElementById('last-search-text');
+    const clearSessionBtn = document.getElementById('clear-session-search');
+
+    function applySearch(q) {
+      const hint = document.getElementById('no-results');
+      let found = 0;
+
+      document.querySelectorAll('.game-card').forEach(card => {
+        const title = card.dataset.title.toLowerCase();
+        const consoleName = card.dataset.console.toLowerCase();
+        const match = !q || title.includes(q) || consoleName.includes(q);
+        card.classList.toggle('hidden', !match);
+        if (match) found++;
+      });
+
+      ['nintendo', 'ps5', 'xbox'].forEach(id => {
+        state[id].index = 0;
+        const track = document.getElementById('track-' + id);
+        track.style.transform = 'translateX(0)';
+        updateProgress(id, 0, Math.max(0, getTotalCards(id) - getVisibleCount(id)));
+      });
+
+      hint.style.display = q && found === 0 ? 'block' : 'none';
+
+      const searchHint = document.getElementById('search-hint');
+      searchHint.textContent = q
+        ? `${found} game${found > 1 ? 's' : ''} found`
+        : '';
+
+      if (q) {
+        lastSearchText.textContent = q;
+        lastSearchBox.style.display = 'block';
+      } else {
+        lastSearchBox.style.display = 'none';
+      }
+    }
+
+    searchInput.addEventListener('input', function () {
+      const q = this.value.trim().toLowerCase();
+      sessionStorage.setItem('gameSearch', q);
+      applySearch(q);
+    });
+
+    clearSessionBtn.addEventListener('click', function () {
+      sessionStorage.removeItem('gameSearch');
+      searchInput.value = '';
+      lastSearchBox.style.display = 'none';
+      applySearch('');
+    });
+
+    const games = {
+      'zelda-totk': { img: 'https://www.nintendo.com/my/switch/axn7/sns.png', title: "The Legend of Zelda: Tears of the Kingdom", console: "Nintendo Switch", desc: "Continue Link's epic quest across the skies and depths of Hyrule in this massive open-world adventure sequel.", date: "May 12, 2023", price: "RM 245", genre: "Action-Adventure", players: "1 Player" },
+      'mario-wonder': { img: 'https://eloutput.com/wp-content/uploads/2023/06/super-mario-bros-wonder.jpg', title: "Super Mario Bros. Wonder", console: "Nintendo Switch", desc: "Explore a magical side-scrolling adventure where Wonder Flowers transform levels in unexpected, mind-bending ways.", date: "Oct 20, 2023", price: "RM 229", genre: "Platformer", players: "1–4 Players" },
+      'pokemon-sv': { img: 'https://www.nintendo.com/th/switch/scarlet_violet/img/hero_tb.jpg', title: "Pokémon Scarlet & Violet", console: "Nintendo Switch", desc: "Embark on an open-world Pokémon journey in the Paldea region, catching, battling, and exploring freely.", date: "Nov 18, 2022", price: "RM 229", genre: "RPG", players: "1–4 Players" },
+      'splatoon3': { img: 'https://static0.gamerantimages.com/wordpress/wp-content/uploads/2024/07/splatoon-3-august-2024-splatfest.jpg', title: "Splatoon 3", console: "Nintendo Switch", desc: "Cover the battlefield in ink and outmaneuver rivals in Inkopolis' most chaotic turf war yet.", date: "Sep 9, 2022", price: "RM 229", genre: "Third-Person Shooter", players: "1–8 Players" },
+      'acnh': { img: 'https://assets.nintendo.com/image/upload/f_auto/q_auto/dpr_1.5/ncom/software/switch/70010000027619/9989957eae3a6b545194c42fec2071675c34aadacd65e6b33fdfe7b3b6a86c3a', title: "Animal Crossing: New Horizons", console: "Nintendo Switch", desc: "Build your dream island paradise, befriend animal villagers, and live life at your own relaxing pace.", date: "Mar 20, 2020", price: "RM 229", genre: "Social Simulation", players: "1–8 Players" },
+      'mk8': { img: 'https://img-eshop.cdn.nintendo.net/i/c6746200f54a1b6f2626f0ccf911d94a57f98bfc1d06b158b59c32d8e13df9b2.jpg', title: "Mario Kart 8 Deluxe", console: "Nintendo Switch", desc: "Race across 96 courses with beloved Nintendo characters, items, and fast-paced kart action.", date: "Jan 17, 2020", price: "RM 229", genre: "Racing", players: "1–12 Players" },
+      'metroid-dread': { img: 'https://www.nintendo.com/my/switch/ayl8/img/hero.jpg', title: "Metroid Dread", console: "Nintendo Switch", desc: "Samus Aran faces her deadliest mission yet on planet ZDR, hunted by relentless E.M.M.I. robots.", date: "Oct 8, 2021", price: "RM 229", genre: "Action-Adventure", players: "1 Player" },
+      'gow-ragnarok': { img: 'https://cdn.wccftech.com/wp-content/uploads/2022/07/dIQGI36BxDE-HD-HD-scaled.jpg', title: "God of War: Ragnarök", console: "PlayStation 5", desc: "Kratos and Atreus journey across the Nine Realms preparing for the prophesied Norse apocalypse.", date: "Nov 9, 2022", price: "RM 299", genre: "Action RPG", players: "1 Player" },
+      'spiderman2': { img: 'https://i.ytimg.com/vi/9fVYKsEmuRo/maxresdefault.jpg', title: "Marvel's Spider-Man 2", console: "PlayStation 5", desc: "Play as both Peter Parker and Miles Morales in a high-stakes battle against Kraven the Hunter and Venom.", date: "Oct 20, 2023", price: "RM 279", genre: "Action-Adventure", players: "1 Player" },
+      'demons-souls': { img: 'https://i.ytimg.com/vi/qjZIw0VUezU/maxresdefault.jpg', title: "Demon's Souls", console: "PlayStation 5", desc: "A stunning remake of the legendary FromSoftware challenge — explore Boletaria and face its twisted demons.", date: "Nov 12, 2020", price: "RM 249", genre: "Action RPG", players: "1 Player" },
+      'returnal': { img: 'https://i.ytimg.com/vi_webp/7tO6sq3gJyI/maxresdefault.webp', title: "Returnal", console: "PlayStation 5", desc: "A bullet-hell roguelite set on an alien planet where astronaut Selene relives death and resurrection.", date: "Apr 30, 2021", price: "RM 259", genre: "Roguelite Shooter", players: "1 Player" },
+      'horizon-fw': { img: 'https://www.thedad.com/wp-content/uploads/2021/05/Horizon-Forbidden-West.jpg', title: "Horizon Forbidden West", console: "PlayStation 5", desc: "Aloy ventures west into uncharted territory to uncover the secrets behind a mysterious plague threatening life.", date: "Feb 18, 2022", price: "RM 269", genre: "Action RPG", players: "1 Player" },
+      'ff16': { img: 'https://i.ytimg.com/vi/UfP_3UD5qF8/maxresdefault.jpg', title: "Final Fantasy XVI", console: "PlayStation 5", desc: "A bold new chapter for the series — a dark political fantasy with real-time action combat and epic Eikon battles.", date: "Jun 22, 2023", price: "RM 299", genre: "Action RPG", players: "1 Player" },
+      'ratchet': { img: 'https://i.ytimg.com/vi/d9CwZAHnqyo/maxresdefault.jpg', title: "Ratchet & Clank: Rift Apart", console: "PlayStation 5", desc: "Blast through dimensions with Ratchet, Clank, and newcomer Rivet in a dazzling showcase of PS5 power.", date: "Jun 11, 2021", price: "RM 259", genre: "Action Platformer", players: "1 Player" },
+      'halo-infinite': { img: 'https://gamingbolt.com/wp-content/uploads/2020/07/halo-infinite.jpg', title: "Halo Infinite", console: "Xbox Series X", desc: "Master Chief returns in an open-world Halo adventure — campaign plus free-to-play multiplayer.", date: "Dec 9, 2021", price: "RM 249", genre: "First-Person Shooter", players: "1–12 Players" },
+      'forza-h5': { img: 'https://gameranx.com/wp-content/uploads/2021/08/ForzaHorizon5_KeyArt_Horiz_RGB_Final.jpg', title: "Forza Horizon 5", console: "Xbox Series X", desc: "Race through the stunning landscapes of Mexico in the most beautiful and expansive Forza Horizon yet.", date: "Nov 9, 2021", price: "RM 259", genre: "Racing", players: "1–12 Players" },
+      'flight-sim': { img: 'https://flightsimulator.azureedge.net/wp-content/uploads/2024/09/MSFS2024_Wallpaper_Desktop-Wide_2560x1440_RGB.jpg', title: "Microsoft Flight Simulator", console: "Xbox Series X", desc: "Pilot any aircraft across a living, breathing recreation of Earth powered by real-world data and Azure AI.", date: "Jul 27, 2021", price: "RM 239", genre: "Simulation", players: "1 Player" },
+      'fable': { img: 'https://xboxwire.thesourcemediaassets.com/sites/2/2026/01/Fable-1d7afa2bb23f9d385292.jpg', title: "Fable", console: "Xbox Series X", desc: "A reimagined Fable set in a whimsical, humorous world — forge your hero's legend through choice and adventure.", date: "TBA 2025", price: "TBA", genre: "Action RPG", players: "1 Player" },
+      'starfield': { img: 'https://assets.games.gg/medium_complete_starfield_missions_guide_every_quest_and_dlc_explained_og_27ef38a420.webp', title: "Starfield", console: "Xbox Series X", desc: "Bethesda's first new universe in 25 years — explore over 1,000 planets across the galaxy as a space explorer.", date: "Sep 6, 2023", price: "RM 269", genre: "Action RPG", players: "1 Player" },
+      'sea-of-thieves': { img: 'https://th.bing.com/th/id/OIP.2sWnAY99MmI_0bj22VQxoAHaEK?w=325&h=182&c=7&r=0&o=7&pid=1.7&rm=3', title: "Sea of Thieves", console: "Xbox Series X", desc: "Set sail on a shared pirate world with friends — hunt treasure, battle ships, and forge your legend.", date: "Mar 20, 2018", price: "RM 199", genre: "Action-Adventure", players: "1–4 Players" },
+      'gears5': { img: 'https://wallpapers.com/images/hd/gears-of-war-5-background-c5ov4m5c6depev95.jpg', title: "Gears 5", console: "Xbox Series X", desc: "Kait Diaz uncovers dark secrets in the most ambitious Gears game yet — with stunning visuals and co-op campaign.", date: "Sep 10, 2019", price: "RM 199", genre: "Third-Person Shooter", players: "1–5 Players" }
+    };
+
+    const badgeColors = {
+      'Nintendo Switch': { bg: 'rgba(228,0,15,0.15)', border: 'rgba(228,0,15,0.4)', text: '#ff4444' },
+      'PlayStation 5': { bg: 'rgba(0,55,145,0.15)', border: 'rgba(0,55,145,0.4)', text: '#4488ff' },
+      'Xbox Series X': { bg: 'rgba(16,124,16,0.15)', border: 'rgba(16,124,16,0.4)', text: '#52b043' }
+    };
+
+    function openModal(id) {
+      const g = games[id];
+      if (!g) return;
+
+      document.getElementById('modal-title').textContent = g.title;
+      document.getElementById('modal-desc').textContent = g.desc;
+      document.getElementById('modal-date').textContent = g.date;
+      document.getElementById('modal-price').textContent = g.price;
+      document.getElementById('modal-genre').textContent = g.genre;
+      document.getElementById('modal-players').textContent = g.players;
+
+      const modalImg = document.getElementById('modal-img');
+      modalImg.src = g.img || '';
+      modalImg.alt = g.title;
+
+      const badge = document.getElementById('modal-badge');
+      const bc = badgeColors[g.console] || {};
+      badge.textContent = g.console;
+      badge.style.background = bc.bg || 'rgba(212,175,55,0.12)';
+      badge.style.borderColor = bc.border || 'rgba(212,175,55,0.25)';
+      badge.style.color = bc.text || '#d4af37';
+
+      document.getElementById('modal-overlay').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(event) {
+      if (event && event.target !== document.getElementById('modal-overlay')) return;
+      document.getElementById('modal-overlay').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeModal(null);
+    });
+
+    window.addEventListener('load', () => {
+      ['nintendo', 'ps5', 'xbox'].forEach(id => {
+        const max = Math.max(0, getTotalCards(id) - getVisibleCount(id));
+        updateProgress(id, 0, max);
+      });
+
+      const savedSearch = sessionStorage.getItem('gameSearch');
+      if (savedSearch) {
+        searchInput.value = savedSearch;
+        applySearch(savedSearch);
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      ['nintendo', 'ps5', 'xbox'].forEach(id => {
+        state[id].index = 0;
+        const track = document.getElementById('track-' + id);
+        track.style.transform = 'translateX(0)';
+        updateProgress(id, 0, Math.max(0, getTotalCards(id) - getVisibleCount(id)));
+      });
+    });
+  </script>
 </body>
 </html>
