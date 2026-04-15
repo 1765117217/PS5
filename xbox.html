@@ -18,8 +18,11 @@
       --text-gray: #cfcfcf;
       --border: rgba(212, 175, 55, 0.25);
     }
+
     * { box-sizing: border-box; }
+
     html { scroll-behavior: smooth; }
+
     body {
       margin: 0;
       font-family: 'Poppins', sans-serif;
@@ -27,6 +30,7 @@
       color: var(--white);
       overflow-x: hidden;
     }
+
     h1, h2, h3, h4, h5, h6,
     .navbar-brand, .nav-link, .btn,
     .section-title, .card-title-custom,
@@ -34,11 +38,13 @@
     .footer-title, .catalog-title {
       font-family: 'Montserrat', sans-serif;
     }
+
     .navbar {
       background: rgba(0, 0, 0, 0.94) !important;
       border-bottom: 1px solid var(--border);
       padding: 14px 0;
     }
+
     .navbar-brand {
       font-size: 1.55rem;
       font-weight: 900;
@@ -46,6 +52,7 @@
       color: var(--gold) !important;
       text-transform: uppercase;
     }
+
     .nav-link {
       color: var(--white) !important;
       font-weight: 700;
@@ -55,8 +62,12 @@
       font-size: 0.88rem;
       letter-spacing: 1px;
     }
+
     .nav-link:hover,
-    .nav-link.active { color: var(--gold) !important; }
+    .nav-link.active {
+      color: var(--gold) !important;
+    }
+
     .btn-gold {
       background: var(--gold);
       color: #000;
@@ -69,12 +80,14 @@
       border-radius: 0;
       font-size: 0.9rem;
     }
+
     .btn-gold:hover {
       background: var(--gold-hover);
       color: #000;
       transform: translateY(-2px);
       box-shadow: 0 8px 20px rgba(212, 175, 55, 0.28);
     }
+
     .btn-outline-gold {
       border: 2px solid var(--gold);
       color: var(--gold);
@@ -86,27 +99,33 @@
       letter-spacing: 1px;
       border-radius: 0;
       font-size: 0.9rem;
+      text-decoration: none;
+      display: inline-block;
     }
+
     .btn-outline-gold:hover {
       background: var(--gold);
       color: #000;
       box-shadow: 0 8px 20px rgba(212, 175, 55, 0.28);
     }
+
     .hero-banner {
       min-height: 68vh;
       display: flex;
       align-items: center;
       background:
         linear-gradient(to right, rgba(0,0,0,0.82), rgba(0,0,0,0.45)),
-        url('https://images.unsplash.com/photo-1622297845775-5ff3fef71d13?auto=format&fit=crop&w=1600&q=80');
+        url('https://th.bing.com/th/id/R.a1e73bd7e1e858f78b92bfa8d1285fcd?rik=JosC8eAzJ7zctw&riu=http%3a%2f%2fcdn.wccftech.com%2fwp-content%2fuploads%2f2017%2f06%2fxbox-one-x-2.png&ehk=MDGA4fzPxHa2hIS69%2f6knPmXyM9IbutY1TJuqBR5SfU%3d&risl=&pid=ImgRaw&r=0');
       background-size: cover;
       background-position: center;
       padding-top: 90px;
     }
+
     .hero-content {
       max-width: 720px;
       padding: 60px 0;
     }
+
     .hero-subtitle {
       color: var(--gold);
       font-size: 0.92rem;
@@ -115,6 +134,7 @@
       letter-spacing: 3px;
       margin-bottom: 15px;
     }
+
     .hero-title {
       font-size: clamp(2.5rem, 6vw, 4.6rem);
       font-weight: 900;
@@ -123,6 +143,7 @@
       margin-bottom: 18px;
       letter-spacing: 1px;
     }
+
     .hero-text {
       color: var(--text-gray);
       font-size: 1rem;
@@ -130,9 +151,11 @@
       max-width: 620px;
       margin-bottom: 28px;
     }
+
     .section {
       padding: 88px 0;
     }
+
     .section-title {
       text-align: center;
       font-size: 2.25rem;
@@ -141,6 +164,7 @@
       margin-bottom: 14px;
       letter-spacing: 1px;
     }
+
     .section-subtitle {
       text-align: center;
       max-width: 780px;
@@ -149,12 +173,14 @@
       line-height: 1.9;
       font-size: 1rem;
     }
+
     .catalog-wrapper {
       display: grid;
       grid-template-columns: 280px 1fr;
       gap: 28px;
       align-items: start;
     }
+
     .catalog-sidebar {
       background: linear-gradient(180deg, #171717, #0f0f0f);
       border: 1px solid var(--border);
@@ -163,6 +189,7 @@
       position: sticky;
       top: 110px;
     }
+
     .catalog-title {
       color: var(--gold);
       text-transform: uppercase;
@@ -171,21 +198,29 @@
       margin-bottom: 16px;
       letter-spacing: 1px;
     }
+
     .catalog-sidebar p,
     .catalog-sidebar li {
       color: var(--text-gray);
       line-height: 1.8;
       font-size: 0.96rem;
     }
+
     .catalog-sidebar ul {
       padding-left: 18px;
       margin-bottom: 0;
     }
+
+    .catalog-content {
+      min-width: 0;
+    }
+
     .product-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 24px;
     }
+
     .store-card {
       background: linear-gradient(180deg, #171717, #0f0f0f);
       border: 1px solid var(--border);
@@ -194,18 +229,24 @@
       transition: 0.35s;
       height: 100%;
     }
+
     .store-card:hover {
       transform: translateY(-6px);
       border-color: rgba(212, 175, 55, 0.55);
       box-shadow: 0 12px 30px rgba(0,0,0,0.4);
     }
+
     .store-card img {
       width: 100%;
       height: 250px;
       object-fit: cover;
       display: block;
     }
-    .store-card-body { padding: 22px; }
+
+    .store-card-body {
+      padding: 22px;
+    }
+
     .badge-type {
       display: inline-block;
       background: rgba(212, 175, 55, 0.12);
@@ -218,6 +259,7 @@
       letter-spacing: 0.8px;
       margin-bottom: 12px;
     }
+
     .card-title-custom {
       font-size: 1.22rem;
       font-weight: 800;
@@ -225,12 +267,14 @@
       margin-bottom: 10px;
       line-height: 1.4;
     }
+
     .card-desc {
       color: var(--text-gray);
       font-size: 0.96rem;
       line-height: 1.8;
       margin-bottom: 18px;
     }
+
     .price-row {
       display: flex;
       align-items: center;
@@ -238,11 +282,13 @@
       flex-wrap: wrap;
       margin-bottom: 18px;
     }
+
     .price-current {
       color: var(--gold);
       font-weight: 800;
       font-size: 1.08rem;
     }
+
     .discount-badge {
       display: inline-block;
       background: #000;
@@ -254,17 +300,20 @@
       border-radius: 6px;
       margin-bottom: 14px;
     }
+
     .section-divider {
       height: 1px;
       background: linear-gradient(to right, transparent, rgba(212,175,55,0.4), transparent);
       margin: 70px 0;
     }
+
     footer {
       background: #050505;
       border-top: 1px solid var(--border);
       padding: 60px 0 25px;
       margin-top: 80px;
     }
+
     .footer-title {
       color: var(--gold);
       font-weight: 800;
@@ -273,6 +322,7 @@
       font-size: 1.02rem;
       letter-spacing: 1px;
     }
+
     .footer-text,
     .footer-link {
       color: var(--text-gray);
@@ -281,7 +331,9 @@
       transition: 0.3s;
       font-size: 0.96rem;
     }
+
     .footer-link:hover { color: var(--gold); }
+
     .social-icons a {
       display: inline-flex;
       align-items: center;
@@ -296,11 +348,13 @@
       transition: 0.3s;
       font-size: 1rem;
     }
+
     .social-icons a:hover {
       background: var(--gold);
       color: #000;
       border-color: var(--gold);
     }
+
     .copyright {
       border-top: 1px solid rgba(255,255,255,0.08);
       margin-top: 35px;
@@ -309,16 +363,37 @@
       color: #9f9f9f;
       font-size: 0.93rem;
     }
+
     @media (max-width: 1199px) {
-      .catalog-wrapper { grid-template-columns: 1fr; }
-      .catalog-sidebar { position: static; }
+      .catalog-wrapper {
+        grid-template-columns: 1fr;
+      }
+
+      .catalog-sidebar {
+        position: static;
+      }
     }
+
     @media (max-width: 767px) {
-      .section { padding: 72px 0; }
-      .section-title { font-size: 1.95rem; }
-      .hero-title { font-size: 2.3rem; }
-      .product-grid { grid-template-columns: 1fr; }
-      .store-card img { height: 220px; }
+      .section {
+        padding: 72px 0;
+      }
+
+      .section-title {
+        font-size: 1.95rem;
+      }
+
+      .hero-title {
+        font-size: 2.3rem;
+      }
+
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .store-card img {
+        height: 220px;
+      }
     }
   </style>
 </head>
@@ -381,48 +456,50 @@
           </ul>
         </aside>
 
-        <div class="product-grid">
-          <div class="store-card">
-            <img src="https://images.unsplash.com/photo-1622297845775-5ff3fef71d13?auto=format&fit=crop&w=1200&q=80" alt="Xbox Series X">
-            <div class="store-card-body">
-              <span class="badge-type">Console Model</span>
-              <h3 class="card-title-custom">Xbox Series X</h3>
-              <p class="card-desc">Xbox Series X is a high-performance console designed for users who want strong graphics and smooth gameplay.</p>
-              <div class="price-row"><span class="price-current">Premium Power</span></div>
-              <a href="compare.html" class="btn btn-outline-gold">Compare</a>
+        <div class="catalog-content">
+          <div class="product-grid">
+            <div class="store-card">
+              <img src="https://pisces.bbystatic.com/image2/BestBuy_US/images/products/e4aa4373-cac8-46c0-9807-10bea9ca4d60.png" alt="Xbox Series X">
+              <div class="store-card-body">
+                <span class="badge-type">Console Model</span>
+                <h3 class="card-title-custom">Xbox Series X</h3>
+                <p class="card-desc">Xbox Series X is a high-performance console designed for users who want strong graphics and smooth gameplay.</p>
+                <div class="price-row"><span class="price-current">Premium Power</span></div>
+                <a href="compare.html" class="btn btn-outline-gold">Compare</a>
+              </div>
             </div>
-          </div>
 
-          <div class="store-card">
-            <img src="https://images.unsplash.com/photo-1605901309584-818e25960a8f?auto=format&fit=crop&w=1200&q=80" alt="Xbox Series S">
-            <div class="store-card-body">
-              <span class="badge-type">Console Model</span>
-              <h3 class="card-title-custom">Xbox Series S</h3>
-              <p class="card-desc">Series S is a smaller digital-focused console that is suitable for users who want a more affordable option.</p>
-              <div class="price-row"><span class="price-current">Compact Value</span></div>
-              <a href="compare.html" class="btn btn-outline-gold">Compare</a>
+            <div class="store-card">
+              <img src="https://static1.pocketlintimages.com/wordpress/wp-content/uploads/2023/12/xbox-series-s-starter-bundle.jpg" alt="Xbox Series S">
+              <div class="store-card-body">
+                <span class="badge-type">Console Model</span>
+                <h3 class="card-title-custom">Xbox Series S</h3>
+                <p class="card-desc">Series S is a smaller digital-focused console that is suitable for users who want a more affordable option.</p>
+                <div class="price-row"><span class="price-current">Compact Value</span></div>
+                <a href="compare.html" class="btn btn-outline-gold">Compare</a>
+              </div>
             </div>
-          </div>
 
-          <div class="store-card">
-            <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1200&q=80" alt="Xbox One">
-            <div class="store-card-body">
-              <span class="badge-type">Console Model</span>
-              <h3 class="card-title-custom">Xbox One</h3>
-              <p class="card-desc">Xbox One is an earlier home console model that still represents the Xbox ecosystem and entertainment approach.</p>
-              <div class="price-row"><span class="price-current">Previous Generation</span></div>
-              <a href="compare.html" class="btn btn-outline-gold">Compare</a>
+            <div class="store-card">
+              <img src="https://static1.dualshockersimages.com/wordpress/wp-content/uploads/2017/06/XboxOneX.jpg" alt="Xbox One">
+              <div class="store-card-body">
+                <span class="badge-type">Console Model</span>
+                <h3 class="card-title-custom">Xbox One</h3>
+                <p class="card-desc">Xbox One is an earlier home console model that still represents the Xbox ecosystem and entertainment approach.</p>
+                <div class="price-row"><span class="price-current">Previous Generation</span></div>
+                <a href="compare.html" class="btn btn-outline-gold">Compare</a>
+              </div>
             </div>
-          </div>
 
-          <div class="store-card">
-            <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=1200&q=80" alt="Special Edition Xbox">
-            <div class="store-card-body">
-              <span class="badge-type">Console Model</span>
-              <h3 class="card-title-custom">Special Edition Models</h3>
-              <p class="card-desc">Special edition Xbox consoles are designed for collectors and users who enjoy branded or limited-release hardware.</p>
-              <div class="price-row"><span class="price-current">Collector Design</span></div>
-              <a href="compare.html" class="btn btn-outline-gold">Compare</a>
+            <div class="store-card">
+              <img src="https://m.media-amazon.com/images/I/81-93aoPibL._AC_SL1500_.jpg" alt="Special Edition Xbox">
+              <div class="store-card-body">
+                <span class="badge-type">Console Model</span>
+                <h3 class="card-title-custom">Special Edition Models</h3>
+                <p class="card-desc">Special edition Xbox consoles are designed for collectors and users who enjoy branded or limited-release hardware.</p>
+                <div class="price-row"><span class="price-current">Collector Design</span></div>
+                <a href="compare.html" class="btn btn-outline-gold">Compare</a>
+              </div>
             </div>
           </div>
         </div>
@@ -451,70 +528,72 @@
           </ul>
         </aside>
 
-        <div class="product-grid">
-          <div class="store-card">
-            <img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?auto=format&fit=crop&w=1200&q=80" alt="Forza Horizon">
-            <div class="store-card-body">
-              <div class="discount-badge">Featured Game</div>
-              <h3 class="card-title-custom">Forza Horizon</h3>
-              <p class="card-desc">A highly popular racing franchise known for open-world driving and visually attractive environments.</p>
-              <div class="price-row"><span class="price-current">Racing Favourite</span></div>
-              <a href="#" class="btn btn-outline-gold">View Details</a>
+        <div class="catalog-content">
+          <div class="product-grid">
+            <div class="store-card">
+              <img src="https://cdn.forza.net/strapi-uploads/assets/Forza_Horizon_6_3840x2160_Hori_Final_ac7b0063ff.jpg" alt="Forza Horizon">
+              <div class="store-card-body">
+                <div class="discount-badge">Featured Game</div>
+                <h3 class="card-title-custom">Forza Horizon</h3>
+                <p class="card-desc">A highly popular racing franchise known for open-world driving and visually attractive environments.</p>
+                <div class="price-row"><span class="price-current">Racing Favourite</span></div>
+                <a href="game_library.html#xbox" class="btn btn-outline-gold">View Details</a>
+              </div>
             </div>
-          </div>
 
-          <div class="store-card">
-            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80" alt="Halo Infinite">
-            <div class="store-card-body">
-              <div class="discount-badge">Featured Game</div>
-              <h3 class="card-title-custom">Halo Infinite</h3>
-              <p class="card-desc">Halo remains one of the most iconic Xbox franchises and is strongly linked with the Xbox brand identity.</p>
-              <div class="price-row"><span class="price-current">Flagship Shooter</span></div>
-              <a href="#" class="btn btn-outline-gold">View Details</a>
+            <div class="store-card">
+              <img src="https://wpassets.halowaypoint.com/wp-content/2022/10/Halo-Infinite-Winter-Update-Overview.jpg" alt="Halo Infinite">
+              <div class="store-card-body">
+                <div class="discount-badge">Featured Game</div>
+                <h3 class="card-title-custom">Halo Infinite</h3>
+                <p class="card-desc">Halo remains one of the most iconic Xbox franchises and is strongly linked with the Xbox brand identity.</p>
+                <div class="price-row"><span class="price-current">Flagship Shooter</span></div>
+                <a href="game_library.html#xbox" class="btn btn-outline-gold">View Details</a>
+              </div>
             </div>
-          </div>
 
-          <div class="store-card">
-            <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=80" alt="Starfield">
-            <div class="store-card-body">
-              <div class="discount-badge">Featured Game</div>
-              <h3 class="card-title-custom">Starfield</h3>
-              <p class="card-desc">A large-scale sci-fi RPG that appeals to players who enjoy exploration, customization, and expansive worlds.</p>
-              <div class="price-row"><span class="price-current">Sci-Fi RPG</span></div>
-              <a href="#" class="btn btn-outline-gold">View Details</a>
+            <div class="store-card">
+              <img src="https://cdn.wccftech.com/wp-content/uploads/2023/12/starfield-art-HD-scaled.jpg" alt="Starfield">
+              <div class="store-card-body">
+                <div class="discount-badge">Featured Game</div>
+                <h3 class="card-title-custom">Starfield</h3>
+                <p class="card-desc">A large-scale sci-fi RPG that appeals to players who enjoy exploration, customization, and expansive worlds.</p>
+                <div class="price-row"><span class="price-current">Sci-Fi RPG</span></div>
+                <a href="game_library.html#xbox" class="btn btn-outline-gold">View Details</a>
+              </div>
             </div>
-          </div>
 
-          <div class="store-card">
-            <img src="https://images.unsplash.com/photo-1511882150382-421056c89033?auto=format&fit=crop&w=1200&q=80" alt="Sea of Thieves">
-            <div class="store-card-body">
-              <div class="discount-badge">Featured Game</div>
-              <h3 class="card-title-custom">Sea of Thieves</h3>
-              <p class="card-desc">A multiplayer adventure title that offers cooperative gameplay and a unique pirate-themed experience.</p>
-              <div class="price-row"><span class="price-current">Co-op Adventure</span></div>
-              <a href="#" class="btn btn-outline-gold">View Details</a>
+            <div class="store-card">
+              <img src="https://i.ytimg.com/vi/cb6EKooLSeE/maxresdefault.jpg" alt="Sea of Thieves">
+              <div class="store-card-body">
+                <div class="discount-badge">Featured Game</div>
+                <h3 class="card-title-custom">Sea of Thieves</h3>
+                <p class="card-desc">A multiplayer adventure title that offers cooperative gameplay and a unique pirate-themed experience.</p>
+                <div class="price-row"><span class="price-current">Co-op Adventure</span></div>
+                <a href="game_library.html#xbox" class="btn btn-outline-gold">View Details</a>
+              </div>
             </div>
-          </div>
 
-          <div class="store-card">
-            <img src="https://images.unsplash.com/photo-1603481546579-65d935ba9cdd?auto=format&fit=crop&w=1200&q=80" alt="Flight Simulator">
-            <div class="store-card-body">
-              <div class="discount-badge">Featured Game</div>
-              <h3 class="card-title-custom">Microsoft Flight Simulator</h3>
-              <p class="card-desc">A detailed simulation title that demonstrates the technical and immersive side of the Xbox ecosystem.</p>
-              <div class="price-row"><span class="price-current">Simulation Game</span></div>
-              <a href="#" class="btn btn-outline-gold">View Details</a>
+            <div class="store-card">
+              <img src="https://static3.thegamerimages.com/wordpress/wp-content/uploads/2020/07/flight-cover.jpg" alt="Microsoft Flight Simulator">
+              <div class="store-card-body">
+                <div class="discount-badge">Featured Game</div>
+                <h3 class="card-title-custom">Microsoft Flight Simulator</h3>
+                <p class="card-desc">A detailed simulation title that demonstrates the technical and immersive side of the Xbox ecosystem.</p>
+                <div class="price-row"><span class="price-current">Simulation Game</span></div>
+                <a href="game_library.html#xbox" class="btn btn-outline-gold">View Details</a>
+              </div>
             </div>
-          </div>
 
-          <div class="store-card">
-            <img src="https://images.unsplash.com/photo-1560253023-3ec5d502959f?auto=format&fit=crop&w=1200&q=80" alt="Gears 5">
-            <div class="store-card-body">
-              <div class="discount-badge">Featured Game</div>
-              <h3 class="card-title-custom">Gears 5</h3>
-              <p class="card-desc">A strong action shooter title that represents Xbox’s focus on combat, teamwork, and cinematic presentation.</p>
-              <div class="price-row"><span class="price-current">Action Shooter</span></div>
-              <a href="#" class="btn btn-outline-gold">View Details</a>
+            <div class="store-card">
+              <img src="https://images.wallpapersden.com/image/download/gears-5_a2pobGeUmZqaraWkpJRnaWVlrWZoamU.jpg" alt="Gears 5">
+              <div class="store-card-body">
+                <div class="discount-badge">Featured Game</div>
+                <h3 class="card-title-custom">Gears 5</h3>
+                <p class="card-desc">A strong action shooter title that represents Xbox’s focus on combat, teamwork, and cinematic presentation.</p>
+                <div class="price-row"><span class="price-current">Action Shooter</span></div>
+                <a href="game_library.html#xbox" class="btn btn-outline-gold">View Details</a>
+              </div>
             </div>
           </div>
         </div>
@@ -552,6 +631,7 @@
           <p class="footer-text">Phone: +60 12-345 6789</p>
         </div>
       </div>
+
       <div class="copyright">© 2026 Gaming Hub. All Rights Reserved.</div>
     </div>
   </footer>
